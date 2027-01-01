@@ -4,6 +4,7 @@ import requests
 import time
 import threading
 import platform
+from endpoint import resolve_api_url
 from logger import save_log
 
 # 🎵 Sound- und Popup-Handling
@@ -51,14 +52,18 @@ def docker_fallback(success=True, error_msg=None):
 
 # ✅ CLI-Argumente prüfen
 if len(sys.argv) < 4:
-    print("❌ Usage: python main.py <API-URL> <PROMPT-PATH> <QUESTION>")
+    print("❌ Usage: python main.py <API-URL|@config> <PROMPT-PATH> <QUESTION>")
     sys.exit(1)
 
-api_url = sys.argv[1]
 prompt_path = sys.argv[2]
 user_input = sys.argv[3]
 
 workspace = os.environ.get("GITHUB_WORKSPACE", os.getcwd())
+
+try:
+    api_url = resolve_api_url(sys.argv[1], workspace)
+except (OSError, ValueError):
+    sys.exit("Invalid llm_config.txt: expected one API_URL with an HTTP(S) endpoint.")
 
 if not os.path.isabs(prompt_path):
     prompt_path = os.path.join(workspace, prompt_path)

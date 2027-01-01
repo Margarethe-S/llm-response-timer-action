@@ -117,6 +117,22 @@ The script will:
 - Play system sound
 - Log all results in the /logs folder
 
+### Read the endpoint from a file
+
+Create a UTF-8 file named `llm_config.txt` in the working directory with the full URL of your local server. For example:
+
+```text
+API_URL=http://127.0.0.1:11434/v1/chat/completions
+```
+
+```bash
+python main.py @config prompts/action_prompt1.0.txt "How does fog form?"
+```
+
+In the Action, `api_url: '@config'` reads the file from `GITHUB_WORKSPACE`. Only opt in for a trusted workspace. The URL determines where both messages go and is printed to the log. The file must omit credentials, query parameters and fragments.
+
+Passing a URL directly ignores the file. With `@config`, a missing file selects `http://localhost:1234/v1/chat/completions`. An invalid file stops the request. Inside Docker, `localhost` refers to the container itself. The model name and request format stay the same.
+
 ## 🐳 Run the Action via Docker
 
 ```bash

@@ -112,6 +112,22 @@ Das Skript führt dann folgende Schritte aus:
 - Spielt einen Systemton ab
 - Speichert das Ergebnis im /logs-Ordner
 
+### Endpunkt aus einer Datei lesen
+
+Lege im Arbeitsverzeichnis eine UTF-8-Datei namens `llm_config.txt` an. Kopiere die vollständige URL deines lokalen Servers hinein, zum Beispiel:
+
+```text
+API_URL=http://127.0.0.1:11434/v1/chat/completions
+```
+
+```bash
+python main.py @config prompts/action_prompt1.0.txt "Wie entsteht Nebel?"
+```
+
+In der Action liest `api_url: '@config'` die Datei aus `GITHUB_WORKSPACE`. Verwende das nur in einem vertrauenswürdigen Arbeitsverzeichnis. Die URL bestimmt, wohin beide Nachrichten gehen, und erscheint im Log. Zugangsdaten, Abfrageparameter und Fragmente sind in der Datei nicht erlaubt.
+
+Eine direkt übergebene URL ignoriert die Datei. Fehlt die Datei bei `@config`, gilt `http://localhost:1234/v1/chat/completions`. Eine ungültige Datei stoppt den Aufruf. Im Container bezeichnet `localhost` den Container selbst. Modellname und Anfrageformat bleiben unverändert.
+
 ## 🐳 Aktion via Docker ausführen
 
 ```bash
