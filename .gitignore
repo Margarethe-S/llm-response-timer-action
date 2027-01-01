@@ -8,3 +8,4 @@ __pycache__/
 venv/
 .env
 .env.*
+/llm_config.txt

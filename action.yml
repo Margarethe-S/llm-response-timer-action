@@ -4,7 +4,7 @@ author: "Margarethe-S"
 
 inputs:
   api_url:
-    description: "URL of the local LLM API (e.g. http://localhost:1234/v1/chat/completions)"
+    description: "Full API URL or @config to read llm_config.txt from the workspace"
     required: true
   prompt_file:
     description: "Path to the system prompt text file"

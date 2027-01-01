@@ -14,6 +14,7 @@ WORKDIR /app
 
 # Copy files into container
 COPY main.py /app/main.py
+COPY endpoint.py /app/endpoint.py
 COPY logger.py /app/logger.py
 COPY requirements.txt /app/requirements.txt
 COPY prompts /app/prompts
